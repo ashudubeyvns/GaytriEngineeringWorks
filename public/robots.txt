@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://YOUR-FINAL-DOMAIN.example/sitemap.xml
+
+Sitemap: https://gaytri-engineering-works.web.app/sitemap.xml
