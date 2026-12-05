@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GEW Admin | Updates Manager</title>
+  <link href="/css/gew-updates.css" rel="stylesheet">
+</head>
+<body>
+  <main class="gew-admin-wrap">
+    <section class="gew-admin-panel">
+      <a href="/" style="color:#e6c15d">← Back to website</a>
+      <h1>GEW Updates Manager</h1>
+      <p style="color:#b8c5ce">Publish project progress, company news and festival greetings.</p>
+
+      <form id="login-form">
+        <label for="email">Admin email</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="gew-admin-btn" type="submit">Sign in</button>
+      </form>
+
+      <div id="editor" hidden>
+        <div class="gew-admin-row">
+          <div>
+            <label for="title">Post title</label>
+            <input id="title" maxlength="120" required>
+          </div>
+          <div>
+            <label for="category">Category</label>
+            <select id="category">
+              <option>Project Update</option>
+              <option>Company News</option>
+              <option>Festival</option>
+              <option>Achievement</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="description">Description</label>
+        <textarea id="description" maxlength="1500" required></textarea>
+
+        <label for="location">Project location (optional)</label>
+        <input id="location" maxlength="120">
+
+        <label for="image-url">Image URL (optional)</label>
+        <input id="image-url" type="url" placeholder="https://example.com/project-photo.jpg">
+        <p style="color:#b8c5ce;font-size:13px">
+          Use a publicly accessible HTTPS image URL. Firebase Storage is not required.
+        </p>
+        <div id="image-preview" style="margin:12px 0"></div>
+
+        <div class="gew-admin-row">
+          <button class="gew-admin-btn" id="publish" type="button">Publish Update</button>
+          <button class="gew-admin-btn secondary" id="logout" type="button">Sign out</button>
+        </div>
+
+        <div class="gew-admin-status" id="status"></div>
+        <div class="gew-admin-list">
+          <h2>Recent posts</h2>
+          <div id="admin-posts">Loading…</div>
+        </div>
+      </div>
+
+      <div class="gew-admin-status" id="login-status"></div>
+    </section>
+  </main>
+  <script type="module" src="/js/gew-updates-admin.js"></script>
+</body>
+</html>
